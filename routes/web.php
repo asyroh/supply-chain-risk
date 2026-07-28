@@ -17,7 +17,6 @@ use Illuminate\Support\Facades\Route;
 Route::redirect('/', '/dashboard');
 
 Route::get('/dashboard', [DashboardController::class, 'index'])
-    ->middleware(['auth', 'verified'])
     ->name('dashboard');
 
 Route::get('/countries/sync',[CountryController::class,'sync'])
@@ -27,7 +26,7 @@ Route::get('/countries', [CountryController::class, 'index'])
     ->middleware(['auth'])
     ->name('countries.index');
 
-Route::middleware('auth')->group(function () {
+Route::middleware([])->group(function () {
 
     Route::get('/countries', [CountryController::class, 'index'])
         ->name('countries.index');
